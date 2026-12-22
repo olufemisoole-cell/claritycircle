@@ -1,0 +1,60 @@
+{
+  "eyebrow": "The Clarity Circle · Members’ app",
+  "title": "Constant",
+  "title_accent": "K",
+  "serif": "Monthly ambitions, turned into verified weekly execution.",
+  "lead": "Log your monthly targets, commit to a weekly to-do list, tick it off by Friday, and keep the streak alive — with your accountability partner beside you.",
+  "problem_eyebrow": "The problem",
+  "problem_title": "Big goals in week one.",
+  "problem_title_accent": "Silence by week two.",
+  "problem_paragraphs": [
+    "Every month, ambitious members set big goals with high energy. By week two, that momentum usually fades. Members forget to break monthly targets into weekly actions, track tasks in scattered notes, or quietly skip their goals when no one is watching.",
+    "For the community’s leadership, checking in on everyone’s progress through chats or spreadsheets is time-consuming and inconsistent — making it hard to spot who is slipping, or to reward the people showing up every week."
+  ],
+  "how_eyebrow": "How it works",
+  "how_title": "Productivity that’s",
+  "how_title_accent": "visible, structured and social.",
+  "features": [
+    {
+      "title": "Structured weekly rhythm",
+      "description": "Members lock in their weekly tasks before the week begins and submit proof or notes at the end, closing the gap between planning and execution."
+    },
+    {
+      "title": "Admin vetting and scoring",
+      "description": "A dedicated admin dashboard lets the community lead review every member’s weekly submission, score their actual output, and leave short feedback — without chasing people in group chats."
+    },
+    {
+      "title": "Streak engine",
+      "description": "Members build a continuous weekly streak whenever they submit on time and hit a passing score, creating a motivating reason not to break the chain."
+    },
+    {
+      "title": "Accountability partners",
+      "description": "Pairing members gives each person a dedicated peer who can see their weekly completion progress and send a quick nudge before the deadline."
+    }
+  ],
+  "rhythm_eyebrow": "The weekly rhythm · West Africa Time",
+  "rhythm_title": "One week,",
+  "rhythm_title_accent": "four beats.",
+  "rhythm": [
+    {
+      "when": "Sunday · 11:59pm",
+      "what": "Lock your plan",
+      "how": "Commit to next week’s to-do list, linked to your monthly targets."
+    },
+    {
+      "when": "Monday – Friday",
+      "what": "Execute",
+      "how": "Tick tasks off as you go. Your partner sees your progress."
+    },
+    {
+      "when": "Friday · 11:59pm",
+      "what": "Submit proof",
+      "how": "Mark what’s done and add notes or a link as proof."
+    },
+    {
+      "when": "Weekend",
+      "what": "Get scored",
+      "how": "1–5 stars with feedback. 3 stars or more keeps your streak alive."
+    }
+  ]
+}

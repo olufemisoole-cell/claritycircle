@@ -1,0 +1,43 @@
+{
+  "eyebrow": "Programs & rooms",
+  "title": "Rooms built for",
+  "title_accent": "follow-through.",
+  "lead": "One Circle. Different Expressions. Each room has one job: help builders move from knowing to doing.",
+  "programs": [
+    {
+      "tag": "Monthly · 1:1 sessions",
+      "name": "Clarity Call",
+      "description": "Honest conversations that spur execution. Builders walk away with clear next steps."
+    },
+    {
+      "tag": "Monthly group room",
+      "name": "Roundtable Discussion",
+      "description": "60–90 minutes per session. Real topics, zero fluff."
+    },
+    {
+      "tag": "Every Monday",
+      "name": "Dear Builder",
+      "description": "The Builders Letter — straight to your inbox every Monday."
+    },
+    {
+      "tag": "Live workshop",
+      "name": "The LinkedIn Lab",
+      "description": "Profile optimization, content creation and storytelling — turning quiet profiles into clear positioning."
+    },
+    {
+      "tag": "20-day build sprint",
+      "name": "Visibility Experience",
+      "description": "20 working days of building in public. One goal: turn knowing into showing up every weekday."
+    },
+    {
+      "tag": "Members-only",
+      "name": "Academic Summit",
+      "description": "Not every room needs a crowd. An intimate session on navigating the pathway to graduate school."
+    },
+    {
+      "tag": "In person · Lagos",
+      "name": "Clarity Circle Connect",
+      "description": "Some relationships need a room. Music, games, snacks, real conversations, and year-end reflections."
+    }
+  ]
+}

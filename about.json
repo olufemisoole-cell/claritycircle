@@ -1,0 +1,23 @@
+{
+  "eyebrow": "About the Circle",
+  "title": "Don’t build it",
+  "title_accent": "alone.",
+  "lead": "Step into a room of builders who show up every week, hold the standard, read, execute, and follow through — together.",
+  "serif": "Where clarity meets accountability and builders execute.",
+  "inside_eyebrow": "Inside the Circle",
+  "inside_text": "Weekly Monday to-do lists, peer accountability pairs, and execution scores reaching 77–82%.",
+  "exec_eyebrow": "Execution score range",
+  "exec_low": 77,
+  "exec_high": 82,
+  "books_eyebrow": "Titles on the shelf",
+  "books": [
+    "Atomic Habits",
+    "The 80/20 Principle",
+    "Talk Like TED",
+    "The Startup of You",
+    "The Unfair Advantage",
+    "The Winning Mind",
+    "Are You Indispensable?",
+    "Mentorship 101"
+  ]
+}

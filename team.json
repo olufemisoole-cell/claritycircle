@@ -1,0 +1,18 @@
+{
+  "eyebrow": "The people behind the Circle",
+  "title": "Meet the",
+  "title_accent": "team.",
+  "lead": "The Clarity Circle is growing, and so is the team holding the standard. More faces will join this page soon.",
+  "members": [
+    {
+      "name": "Olufemi Soole",
+      "role": "Community Lead",
+      "bio": "Leads The Clarity Circle and hosts its Clarity Calls and Roundtable Discussions.",
+      "photo": "assets/img/uploads/team-olufemi.jpg"
+    }
+  ],
+  "show_coming_soon": true,
+  "coming_soon_title": "More of the team",
+  "coming_soon_role": "Coming soon",
+  "coming_soon_text": "As the Circle grows, the people running its rooms and programs will be introduced here."
+}

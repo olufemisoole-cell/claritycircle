@@ -1,0 +1,219 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  The Clarity Circle — editing dashboard settings
+#  ONE THING TO CHANGE (SETUP.md, Part E): replace YOUR-GITHUB-USERNAME below.
+# ─────────────────────────────────────────────────────────────────────────────
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/claritycircle
+  branch: main
+
+media_folder: assets/img/uploads
+public_folder: assets/img/uploads
+publish_mode: simple
+
+collections:
+  - name: pages
+    label: Website pages
+    description: Edit the words, lists and photos on each page. Click Save, and the live site updates in about a minute.
+    editor: { preview: false }
+    files:
+
+      # ───────────── Every page ─────────────
+      - name: site
+        label: Every page (Join link, footer, Join section)
+        file: content/site.json
+        format: json
+        fields:
+          - { name: join_url, label: Join link (where every Join button goes), widget: string, hint: "Must start with https://" }
+          - { name: join_url_label, label: Join link as shown under the button, widget: string }
+          - { name: tagline, label: Footer tagline, widget: string }
+          - name: join_band
+            label: Orange Join section (bottom of most pages)
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small label, widget: string }
+              - { name: title_line1, label: Headline line 1, widget: string }
+              - { name: title_line2, label: Headline line 2, widget: string }
+              - { name: serif, label: Italic line, widget: string }
+              - { name: anchors, label: Three short highlights, widget: list, field: { name: text, label: Highlight, widget: string } }
+              - { name: button, label: Button text, widget: string }
+
+      # ───────────── Home ─────────────
+      - name: home
+        label: Home
+        file: content/home.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label above the headline, widget: string }
+          - { name: title_line1, label: Headline (black part), widget: string }
+          - { name: title_line2, label: Headline (orange part), widget: string }
+          - { name: serif, label: Italic line, widget: string }
+          - { name: lead, label: Intro sentence, widget: text }
+          - { name: button_join, label: Join button text, widget: string }
+          - { name: button_login, label: Log-in button text, widget: string }
+          - name: cards
+            label: Page cards
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: eyebrow, label: Small label, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: description, label: One line, widget: string }
+              - name: link
+                label: Opens page
+                widget: select
+                options:
+                  - { label: About, value: about }
+                  - { label: Programs, value: programs }
+                  - { label: "2026 in review", value: year-2026 }
+                  - { label: Team, value: team }
+                  - { label: Reflection Lab, value: reflection-lab }
+                  - { label: Constant K, value: constant-k }
+                  - { label: Member log in, value: app }
+
+      # ───────────── About ─────────────
+      - name: about
+        label: About
+        file: content/about.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label, widget: string }
+          - { name: title, label: Headline (black part), widget: string }
+          - { name: title_accent, label: Headline (orange part), widget: string }
+          - { name: serif, label: Italic line, widget: string }
+          - { name: lead, label: Intro paragraph, widget: text }
+          - { name: inside_eyebrow, label: '"Inside the Circle" label', widget: string }
+          - { name: inside_text, label: '"Inside the Circle" text', widget: text }
+          - { name: exec_eyebrow, label: Execution score label, widget: string }
+          - { name: exec_low, label: Execution score – low (%), widget: number, value_type: int, min: 0, max: 100 }
+          - { name: exec_high, label: Execution score – high (%), widget: number, value_type: int, min: 0, max: 100 }
+          - { name: books_eyebrow, label: Book shelf label, widget: string }
+          - { name: books, label: Books on the shelf, widget: list, field: { name: title, label: Book title, widget: string } }
+
+      # ───────────── Programs ─────────────
+      - name: programs
+        label: Programs
+        file: content/programs.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label, widget: string }
+          - { name: title, label: Headline (black part), widget: string }
+          - { name: title_accent, label: Headline (orange part), widget: string }
+          - { name: lead, label: Intro paragraph, widget: text }
+          - name: programs
+            label: Programs (numbered in this order — drag to reorder)
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: tag, label: Small label (e.g. Monthly · 1:1 sessions), widget: string }
+              - { name: name, label: Program name, widget: string }
+              - { name: description, label: Description, widget: text }
+
+      # ───────────── 2026 ─────────────
+      - name: year
+        label: 2026 in review
+        file: content/year.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label, widget: string }
+          - { name: title, label: Headline (white part), widget: string }
+          - { name: title_accent, label: Headline (orange part), widget: string }
+          - { name: lead, label: Intro sentence, widget: text }
+          - name: stats
+            label: Big numbers (first row)
+            widget: list
+            summary: "{{value}} — {{label}}"
+            fields: [ { name: value, label: Number, widget: string }, { name: label, label: What it counts, widget: string } ]
+          - name: stats_more
+            label: Numbers (second row)
+            widget: list
+            summary: "{{value}} — {{label}}"
+            fields: [ { name: value, label: Number, widget: string }, { name: label, label: What it counts, widget: string } ]
+          - name: connect
+            label: Clarity Circle Connect section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small label, widget: string }
+              - { name: title, label: Headline (black part), widget: string }
+              - { name: title_accent, label: Headline (orange part), widget: string }
+              - { name: lead, label: Paragraph, widget: text }
+              - { name: photo_main, label: Main photo (wide), widget: image }
+              - { name: photo_main_alt, label: Main photo description (for screen readers), widget: string }
+              - { name: photo_1, label: Pinned photo 1 (tall), widget: image }
+              - { name: photo_1_alt, label: Pinned photo 1 description, widget: string }
+              - { name: photo_2, label: Pinned photo 2 (wide), widget: image }
+              - { name: photo_2_alt, label: Pinned photo 2 description, widget: string }
+              - { name: pull_quote, label: Quote (no quotation marks needed), widget: text }
+
+      # ───────────── Team ─────────────
+      - name: team
+        label: Team
+        file: content/team.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label, widget: string }
+          - { name: title, label: Headline (black part), widget: string }
+          - { name: title_accent, label: Headline (orange part), widget: string }
+          - { name: lead, label: Intro paragraph, widget: text }
+          - name: members
+            label: Team members (drag to reorder)
+            widget: list
+            summary: "{{name}} — {{role}}"
+            fields:
+              - { name: name, label: Full name, widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: bio, label: One or two sentences, widget: text }
+              - { name: photo, label: Portrait (tall photo works best), widget: image }
+          - { name: show_coming_soon, label: 'Show the "More of the team" card', widget: boolean }
+          - { name: coming_soon_title, label: '"More of the team" title', widget: string }
+          - { name: coming_soon_role, label: '"More of the team" label', widget: string }
+          - { name: coming_soon_text, label: '"More of the team" text', widget: text }
+
+      # ───────────── Reflection Lab ─────────────
+      - name: reflection
+        label: Reflection Lab (top of page)
+        file: content/reflection.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label, widget: string, hint: "The questions themselves are fixed so every answer lines up in your Google Sheet. Ask Claude to change them." }
+          - { name: title_line1, label: Headline (black part), widget: string }
+          - { name: title_line2, label: Headline (orange part), widget: string }
+          - { name: serif, label: Italic line, widget: string }
+          - { name: lead, label: Intro paragraph, widget: text }
+          - { name: consent, label: Consent sentence (above Submit), widget: text }
+          - { name: thanks_lead, label: Thank-you message after submitting, widget: text }
+
+      # ───────────── Constant K page ─────────────
+      - name: constant-k
+        label: Constant K (public page)
+        file: content/constant-k.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label, widget: string, hint: "This edits the public page only. Deadlines and scoring rules live in the app and database — ask Claude to change those." }
+          - { name: title, label: Headline (white part), widget: string }
+          - { name: title_accent, label: Headline (orange part), widget: string }
+          - { name: serif, label: Italic line, widget: string }
+          - { name: lead, label: Intro paragraph, widget: text }
+          - { name: problem_eyebrow, label: Problem – small label, widget: string }
+          - { name: problem_title, label: Problem – headline (black part), widget: string }
+          - { name: problem_title_accent, label: Problem – headline (orange part), widget: string }
+          - { name: problem_paragraphs, label: Problem – paragraphs, widget: list, field: { name: text, label: Paragraph, widget: text } }
+          - { name: how_eyebrow, label: How it works – small label, widget: string }
+          - { name: how_title, label: How it works – headline (black part), widget: string }
+          - { name: how_title_accent, label: How it works – headline (orange part), widget: string }
+          - name: features
+            label: How it works – features
+            widget: list
+            summary: "{{title}}"
+            fields: [ { name: title, label: Title, widget: string }, { name: description, label: Description, widget: text } ]
+          - { name: rhythm_eyebrow, label: Weekly rhythm – small label, widget: string }
+          - { name: rhythm_title, label: Weekly rhythm – headline (black part), widget: string }
+          - { name: rhythm_title_accent, label: Weekly rhythm – headline (orange part), widget: string }
+          - name: rhythm
+            label: Weekly rhythm – steps
+            widget: list
+            summary: "{{when}} — {{what}}"
+            fields:
+              - { name: when, label: When, widget: string }
+              - { name: what, label: Step, widget: string }
+              - { name: how, label: Detail, widget: text }

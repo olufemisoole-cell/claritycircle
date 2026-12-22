@@ -1,0 +1,55 @@
+{
+  "eyebrow": "2026 in review",
+  "title": "The year in",
+  "title_accent": "numbers.",
+  "lead": "Nine months of community. A full year of rooms, calls, books, and builders showing up.",
+  "stats": [
+    {
+      "value": "18",
+      "label": "Live sessions & events"
+    },
+    {
+      "value": "1,800+",
+      "label": "Minutes of live Clarity Calls"
+    },
+    {
+      "value": "15+",
+      "label": "Current active builders"
+    },
+    {
+      "value": "25+",
+      "label": "Books read across the Circle"
+    }
+  ],
+  "stats_more": [
+    {
+      "value": "6",
+      "label": "Core programs"
+    },
+    {
+      "value": "12",
+      "label": "Monday Dear Builder letters"
+    },
+    {
+      "value": "112",
+      "label": "Visibility Experience posting days logged"
+    },
+    {
+      "value": "9",
+      "label": "Months growing (est. April 2026)"
+    }
+  ],
+  "connect": {
+    "eyebrow": "Clarity Circle Connect · December 12, 2026 · Ndubuisi Kanu Park, Lagos",
+    "title": "We finally met",
+    "title_accent": "face to face.",
+    "lead": "After months of screens, chat boxes, and weekly goals, the community finally met face to face — music, games, snacks, real conversations, and year-end reflections.",
+    "photo_main": "assets/img/uploads/connect-group.jpg",
+    "photo_main_alt": "Members of The Clarity Circle at Clarity Circle Connect in Lagos",
+    "photo_1": "assets/img/uploads/connect-circle.jpg",
+    "photo_1_alt": "Members in conversation on picnic mats",
+    "photo_2": "assets/img/uploads/connect-selfie.jpg",
+    "photo_2_alt": "Group selfie at Ndubuisi Kanu Park, Lagos",
+    "pull_quote": "Some relationships need a room. On December 12, we stepped into one."
+  }
+}

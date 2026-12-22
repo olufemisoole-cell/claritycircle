@@ -1,0 +1,47 @@
+{
+  "eyebrow": "The Core Room · Est. April 2026",
+  "title_line1": "The Clarity",
+  "title_line2": "Circle",
+  "serif": "One Circle. Different Expressions.",
+  "lead": "Where clarity meets accountability and builders execute.",
+  "button_join": "Join The Clarity Circle",
+  "button_login": "Member log in",
+  "cards": [
+    {
+      "eyebrow": "About",
+      "title": "Don’t build it alone.",
+      "description": "Who we are and what happens inside the Circle.",
+      "link": "about"
+    },
+    {
+      "eyebrow": "Programs",
+      "title": "Rooms built for follow-through.",
+      "description": "Clarity Calls, Roundtables, Dear Builder and more.",
+      "link": "programs"
+    },
+    {
+      "eyebrow": "2026 in review",
+      "title": "The year in numbers.",
+      "description": "18 live sessions & events, 1,800+ minutes of calls, and our first meetup.",
+      "link": "year-2026"
+    },
+    {
+      "eyebrow": "Team",
+      "title": "Meet the team.",
+      "description": "The people holding the standard.",
+      "link": "team"
+    },
+    {
+      "eyebrow": "Year-end exercise",
+      "title": "The Reflection Lab.",
+      "description": "Read 2026 clearly in 60 minutes before 2027 begins.",
+      "link": "reflection-lab"
+    },
+    {
+      "eyebrow": "Members’ app",
+      "title": "Constant K.",
+      "description": "Monthly ambitions, turned into verified weekly execution.",
+      "link": "constant-k"
+    }
+  ]
+}
