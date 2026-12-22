@@ -119,7 +119,7 @@
         g.font = '900 112px Archivo, sans-serif'; g.fillStyle = INK; g.fillText('My 2026', 66, 304);
         g.fillStyle = ORANGE; g.fillText('Wheel.', 66 + g.measureText('My 2026 ').width, 304);
         var name = val('Name');
-        g.font = 'italic 40px "Instrument Serif", Georgia, serif'; g.fillStyle = INK; g.fillText(name ? name : 'Where I stand, area by area.', 72, 362);
+        g.font = '500 30px Poppins, sans-serif'; g.fillStyle = INK; g.fillText(name ? name : 'Where I stand, area by area.', 72, 362);
         // wheel
         var cx = W / 2, cy = 702, R = 262, n = AREAS.length;
         var pt = function (i, rr) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; };
@@ -146,7 +146,7 @@
         var focus = ans.length >= 2 ? AREAS[ans[0].j] + ' (' + ans[0].v + ')  ·  ' + AREAS[ans[1].j] + ' (' + ans[1].v + ')' : 'Score every area to see your two lowest.';
         g.fillText(fit(g, focus, W - 220), 100, y + 26);
         var word = val('My word for 2027');
-        if (word) { g.fillStyle = INK; g.font = 'italic 34px "Instrument Serif", Georgia, serif'; g.fillText(fit(g, 'My word for 2027: ' + word, W - 144), 72, 1218); }
+        if (word) { g.fillStyle = INK; g.font = '500 26px Poppins, sans-serif'; g.fillText(fit(g, 'My word for 2027: ' + word, W - 144), 72, 1218); }
         // footer
         g.fillStyle = 'rgba(17,17,17,.18)'; g.fillRect(72, 1256, W - 144, 1);
         g.fillStyle = INK; g.font = '400 15px Poppins, sans-serif'; g.fillText('Where clarity meets accountability and builders execute.', 72, 1290);
@@ -160,7 +160,7 @@
   function fit(g, t, max) { if (g.measureText(t).width <= max) return t; while (t.length > 4 && g.measureText(t + '…').width > max) t = t.slice(0, -1); return t + '…'; }
   function downloadWheel(btn) {
     var was = btn.innerHTML; btn.disabled = true; btn.textContent = 'Preparing…';
-    var fonts = document.fonts && document.fonts.load ? Promise.all(['900 40px Archivo', '500 20px Poppins', '600 20px Poppins', 'italic 30px "Instrument Serif"'].map(function (f) { return document.fonts.load(f); })) : Promise.resolve();
+    var fonts = document.fonts && document.fonts.load ? Promise.all(['900 40px Archivo', '500 20px Poppins', '600 20px Poppins'].map(function (f) { return document.fonts.load(f); })) : Promise.resolve();
     fonts.catch(function () {}).then(wheelImage).then(function (blob) {
       var a = document.createElement('a'), url = URL.createObjectURL(blob);
       a.href = url; a.download = 'My-2026-Wheel-The-Clarity-Circle.png'; document.body.appendChild(a); a.click(); a.remove();
