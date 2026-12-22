@@ -1,0 +1,13 @@
+{
+  "eyebrow": "Clarity Calls · Free · 30 minutes",
+  "title": "Book a",
+  "title_accent": "Clarity Call.",
+  "serif": "Honest conversations that spur execution.",
+  "lead": "A free one-on-one call to untangle what’s holding you back. Pick a time on Saturday or Sunday evening and walk away with clear next steps.",
+  "steps": [
+    { "title": "Pick a time", "description": "Saturdays and Sundays, 7:00 or 7:30pm GMT. Each call is 30 minutes." },
+    { "title": "Tell us what you need clarity on", "description": "A goal, a decision, a stuck project. One line is enough." },
+    { "title": "Get your invite", "description": "A calendar invite with a Google Meet link lands in your inbox straight away." }
+  ],
+  "note": "Can’t make it? Decline the calendar invite and your slot opens up for someone else."
+}

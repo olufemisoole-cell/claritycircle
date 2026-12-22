@@ -6,7 +6,7 @@
   var root = document.documentElement;
   function done() { root.classList.remove('cms-pending'); }
   var page = document.body && document.body.getAttribute('data-page');
-  var FILES = { home: 'home', about: 'about', programs: 'programs', year: 'year', team: 'team', reflection: 'reflection', 'constant-k': 'constant-k' };
+  var FILES = { home: 'home', about: 'about', programs: 'programs', year: 'year', team: 'team', reflection: 'reflection', 'constant-k': 'constant-k', book: 'book' };
 
   function get(o, path) { return path.split('.').reduce(function (a, k) { return a == null ? a : a[k]; }, o); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -56,6 +56,11 @@
     rhythm: function (d) {
       return arr(d.rhythm).map(function (r) {
         return '<li><span class="when">' + esc(r.when) + '</span><span class="what">' + esc(r.what) + '</span><span class="how">' + esc(r.how) + '</span></li>';
+      }).join('');
+    },
+    steps: function (d) {
+      return arr(d.steps).map(function (x, i) {
+        return '<li><span class="n">' + (i + 1) + '</span><div><h3>' + esc(x.title) + '</h3><p>' + esc(x.description) + '</p></div></li>';
       }).join('');
     },
     meter: function (d, s, el) {

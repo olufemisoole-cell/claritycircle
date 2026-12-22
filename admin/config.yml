@@ -183,6 +183,25 @@ collections:
           - { name: consent, label: Consent sentence (above Submit), widget: text }
           - { name: thanks_lead, label: Thank-you message after submitting, widget: text }
 
+      # ───────────── Book a Clarity Call page ─────────────
+      - name: book
+        label: Book a Clarity Call
+        file: content/book.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label, widget: string, hint: "This edits the words only. The call days, times (Sat & Sun, 7–8pm GMT) and length live in your Google script. Ask Claude to change them." }
+          - { name: title, label: Headline (black part), widget: string }
+          - { name: title_accent, label: Headline (orange part), widget: string }
+          - { name: serif, label: Italic line, widget: string }
+          - { name: lead, label: Intro paragraph, widget: text }
+          - name: steps
+            label: How it works (steps)
+            widget: list
+            fields:
+              - { name: title, label: Step title, widget: string }
+              - { name: description, label: Step text, widget: text }
+          - { name: note, label: Note under the steps, widget: text }
+
       # ───────────── Constant K page ─────────────
       - name: constant-k
         label: Constant K (public page)

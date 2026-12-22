@@ -371,3 +371,36 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--orange);
 /* content files (dashboard) */
 .cms-pending [data-c],.cms-pending [data-cs],.cms-pending [data-list],.cms-pending [data-src]{visibility:hidden}
 .contents{display:contents}
+
+/* ───────── Book a Clarity Call ───────── */
+.book-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:start}
+.book-how{position:sticky;top:110px}
+.book-steps{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.book-steps li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;padding-top:22px;border-top:1px solid var(--line)}
+.book-steps li:first-child{border-top:1px solid var(--ink)}
+.book-steps .n{font-family:var(--display);font-weight:900;font-size:40px;line-height:.9;letter-spacing:-.05em;color:var(--orange)}
+.book-steps h3{font-size:20px;margin:0 0 4px}
+.book-steps p{margin:0;color:#3a3a3a;font-size:16px}
+.book-note{margin-top:28px;padding:16px 18px;border-radius:16px;background:var(--mist);font-size:15px;color:#3a3a3a}
+.book-card{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3.5vw,36px);background:#fff;box-shadow:0 24px 60px -40px rgba(17,17,17,.35);scroll-margin-top:96px}
+.book-card h2{font-size:clamp(26px,3vw,34px);margin:8px 0 4px}
+.bk-tz{color:var(--muted);font-size:14px;margin:0 0 18px;min-height:1px}
+.bk-day{padding:16px 0;border-top:1px solid var(--line)}
+.bk-day h3{font-size:16px;margin:0 0 10px;font-family:var(--sans);font-weight:600;letter-spacing:0}
+.bk-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bk-time{display:grid;gap:2px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid rgba(17,17,17,.22);background:#fff;font:inherit;color:var(--ink);cursor:pointer;transition:all .15s}
+.bk-time b{font-size:18px;font-weight:700}
+.bk-time span{font-size:13px;color:var(--muted)}
+.bk-time:hover:not(:disabled){border-color:var(--orange);background:#FFF4EC}
+.bk-time:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.bk-time:disabled{cursor:not-allowed;background:var(--mist);color:#9a9a9a;border-color:transparent}
+.bk-time:disabled b{text-decoration:line-through;text-decoration-thickness:1px}
+.bk-back{background:none;border:0;padding:0;margin:0 0 14px;font:600 14px var(--sans);color:var(--ember);cursor:pointer}
+.bk-done h2{color:var(--ink)}
+.bk-done .eyebrow::before{content:'✓ ';color:var(--orange)}
+.book .req-note{font-size:13px;color:var(--muted);margin:0 0 14px}
+.book .form-err{margin:0 0 16px;padding:11px 14px;border-radius:12px;background:#FDECEE;color:#9B0C22;font-size:14px;font-weight:500}
+.book input.bad,.book textarea.bad{border-color:#C8102E;box-shadow:0 0 0 3px rgba(200,16,46,.12)}
+.book .muted{color:var(--muted)}
+@media (max-width:900px){.book-grid{grid-template-columns:1fr}.book-card{order:-1}.book-how{position:static}}
+@media (max-width:420px){.bk-times{grid-template-columns:1fr}}
