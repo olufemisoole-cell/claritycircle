@@ -1,5 +1,10 @@
 // The Clarity Circle — shared page behaviour: mobile menu, reveal on scroll, footer year.
 (function () {
+  // The site now lives at theclaritycirclehq.pages.dev: send old GitHub links to the same page there.
+  if (/github\.io$/.test(location.hostname)) {
+    location.replace('https://theclaritycirclehq.pages.dev/' + location.pathname.replace(/^\/claritycircle\/?/, '') + location.search + location.hash);
+    return;
+  }
   var btn = document.querySelector('.menu-btn');
   var menu = document.getElementById('menu');
   if (btn && menu) {
