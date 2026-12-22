@@ -17,7 +17,8 @@
   function chk(res) { if (res.error) throw new Error(friendly(res.error)); return res.data; }
 
   window.CKReal = function (cfg) {
-    var sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+    var baseUrl = String(cfg.url || '').trim().replace(/\/(rest|auth)\/v1\/?$/, '').replace(/\/+$/, '');
+    var sb = window.supabase.createClient(baseUrl, String(cfg.anonKey || '').trim(), { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     var uid = null;
     var api = {
       isDemo: false,
