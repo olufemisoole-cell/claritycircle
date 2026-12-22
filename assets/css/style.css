@@ -237,6 +237,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--orange);
 .wheel-card svg{width:100%;height:auto;display:block}
 .wheel-card .eyebrow{margin-bottom:6px}
 .wheel-card p{font-size:14px;color:var(--muted);margin:10px 0 0}
+.wheel-card .wheel-dl{margin-top:16px}
 .exec{margin-top:26px;padding:22px 24px;background:var(--mist);border-radius:18px}
 .exec .row{display:flex;align-items:center;gap:12px}
 .exec input{max-width:120px;font-family:var(--display);font-weight:900;font-size:28px;padding:8px 14px}

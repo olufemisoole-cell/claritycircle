@@ -97,6 +97,79 @@
     }
   }
 
+
+  // ---------- downloadable wheel (a branded 1080×1350 image) ----------
+  function wheelImage() {
+    var s = scores(), W = 1080, H = 1350, k = 2;
+    var c = document.createElement('canvas'); c.width = W * k; c.height = H * k;
+    var g = c.getContext('2d'); g.scale(k, k);
+    var val = function (name) { var e = form.elements.namedItem(name); return e && e.value ? String(e.value).trim() : ''; };
+    var ORANGE = '#FF6801', EMBER = '#D94E28', INK = '#111111';
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    // brand rings, top right
+    for (var r = 0; r < 9; r++) { g.beginPath(); g.arc(W + 10, -10, 90 + r * 46, 0, Math.PI * 2); g.strokeStyle = 'rgba(255,104,1,' + (0.32 * Math.pow(0.8, r)).toFixed(3) + ')'; g.lineWidth = 1.4; g.stroke(); }
+    function spaced(t, x, y, sp) { for (var i = 0; i < t.length; i++) { g.fillText(t[i], x, y); x += g.measureText(t[i]).width + sp; } return x; }
+    return new Promise(function (done) {
+      var logo = new Image();
+      logo.onload = logo.onerror = function () {
+        try { if (logo.naturalWidth) g.drawImage(logo, 72, 66, 50, 50 * (logo.naturalHeight / logo.naturalWidth || 0.9)); } catch (e) {}
+        g.fillStyle = INK; g.font = '600 17px Poppins, sans-serif'; g.textBaseline = 'middle'; spaced('THE CLARITY CIRCLE', 136, 90, 2.2);
+        g.textBaseline = 'alphabetic';
+        g.fillStyle = EMBER; g.font = '600 15px Poppins, sans-serif'; spaced('THE REFLECTION LAB · 2026', 72, 196, 4);
+        g.font = '900 112px Archivo, sans-serif'; g.fillStyle = INK; g.fillText('My 2026', 66, 304);
+        g.fillStyle = ORANGE; g.fillText('Wheel.', 66 + g.measureText('My 2026 ').width, 304);
+        var name = val('Name');
+        g.font = 'italic 40px "Instrument Serif", Georgia, serif'; g.fillStyle = INK; g.fillText(name ? name : 'Where I stand, area by area.', 72, 362);
+        // wheel
+        var cx = W / 2, cy = 702, R = 262, n = AREAS.length;
+        var pt = function (i, rr) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; };
+        [2, 4, 6, 8, 10].forEach(function (v) { g.beginPath(); g.arc(cx, cy, R * v / 10, 0, Math.PI * 2); g.strokeStyle = v === 10 ? 'rgba(17,17,17,.28)' : 'rgba(17,17,17,.09)'; g.lineWidth = v === 10 ? 1.6 : 1.2; g.stroke(); });
+        for (var i = 0; i < n; i++) { var e = pt(i, R); g.beginPath(); g.moveTo(cx, cy); g.lineTo(e[0], e[1]); g.strokeStyle = 'rgba(17,17,17,.09)'; g.lineWidth = 1.2; g.stroke(); }
+        if (s.some(function (v) { return v > 0; })) {
+          g.beginPath(); s.forEach(function (v, j) { var p = pt(j, R * v / 10); j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.closePath();
+          g.fillStyle = 'rgba(255,104,1,.22)'; g.fill(); g.strokeStyle = ORANGE; g.lineWidth = 3.5; g.lineJoin = 'round'; g.stroke();
+          s.forEach(function (v, j) { if (!v) return; var p = pt(j, R * v / 10); g.beginPath(); g.arc(p[0], p[1], 8, 0, Math.PI * 2); g.fillStyle = ORANGE; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke(); });
+        }
+        g.beginPath(); g.arc(cx, cy, 6, 0, Math.PI * 2); g.fillStyle = INK; g.fill();
+        for (i = 0; i < n; i++) {
+          var l = pt(i, R + 44), al = Math.abs(l[0] - cx) < 6 ? 'center' : (l[0] > cx ? 'left' : 'right');
+          g.textAlign = al; g.fillStyle = INK; g.font = '500 20px Poppins, sans-serif'; g.fillText(SHORT[i] || AREAS[i], l[0], l[1] - 2);
+          g.fillStyle = s[i] ? ORANGE : '#9a9a9a'; g.font = '900 26px Archivo, sans-serif'; g.fillText(s[i] ? s[i] + '/10' : '–', l[0], l[1] + 26);
+        }
+        g.textAlign = 'left';
+        // two lowest + word
+        var ans = s.map(function (v, j) { return { v: v, j: j }; }).filter(function (x) { return x.v > 0; }).sort(function (a, b) { return a.v - b.v; });
+        var y = 1110;
+        g.fillStyle = '#F7F7F7'; roundRect(g, 72, y - 44, W - 144, 104, 22); g.fill();
+        g.fillStyle = EMBER; g.font = '600 13px Poppins, sans-serif'; spaced('MY FOCUS FOR 2027', 100, y - 12, 3);
+        g.fillStyle = INK; g.font = '600 24px Poppins, sans-serif';
+        var focus = ans.length >= 2 ? AREAS[ans[0].j] + ' (' + ans[0].v + ')  ·  ' + AREAS[ans[1].j] + ' (' + ans[1].v + ')' : 'Score every area to see your two lowest.';
+        g.fillText(fit(g, focus, W - 220), 100, y + 26);
+        var word = val('My word for 2027');
+        if (word) { g.fillStyle = INK; g.font = 'italic 34px "Instrument Serif", Georgia, serif'; g.fillText(fit(g, 'My word for 2027: ' + word, W - 144), 72, 1218); }
+        // footer
+        g.fillStyle = 'rgba(17,17,17,.18)'; g.fillRect(72, 1256, W - 144, 1);
+        g.fillStyle = INK; g.font = '400 15px Poppins, sans-serif'; g.fillText('Where clarity meets accountability and builders execute.', 72, 1290);
+        g.textAlign = 'right'; g.fillStyle = '#6b6b6b'; g.fillText(location.host + location.pathname.replace(/[^/]*$/, ''), W - 72, 1290); g.textAlign = 'left';
+        c.toBlob(function (b) { done(b); }, 'image/png');
+      };
+      logo.src = 'assets/img/logo-mark.svg';
+    });
+  }
+  function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function fit(g, t, max) { if (g.measureText(t).width <= max) return t; while (t.length > 4 && g.measureText(t + '…').width > max) t = t.slice(0, -1); return t + '…'; }
+  function downloadWheel(btn) {
+    var was = btn.innerHTML; btn.disabled = true; btn.textContent = 'Preparing…';
+    var fonts = document.fonts && document.fonts.load ? Promise.all(['900 40px Archivo', '500 20px Poppins', '600 20px Poppins', 'italic 30px "Instrument Serif"'].map(function (f) { return document.fonts.load(f); })) : Promise.resolve();
+    fonts.catch(function () {}).then(wheelImage).then(function (blob) {
+      var a = document.createElement('a'), url = URL.createObjectURL(blob);
+      a.href = url; a.download = 'My-2026-Wheel-The-Clarity-Circle.png'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }).catch(function () { alert('Sorry, the image couldn’t be made on this browser. Try printing instead.'); })
+      .then(function () { btn.disabled = false; btn.innerHTML = was; });
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-wheel-dl]'); if (b) downloadWheel(b); });
+
   // ---------- step tracker ----------
   var links = document.querySelectorAll('.steps a');
   if ('IntersectionObserver' in window) {
