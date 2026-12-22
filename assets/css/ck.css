@@ -166,3 +166,8 @@
 .num.sm{font-size:28px}
 @media(max-width:640px){.rtable thead{display:none}.tbl.rtable tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.tbl.rtable td{border:0;padding:4px 0;display:flow-root}
   .tbl.rtable td::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}}
+
+.modesw{display:inline-flex;gap:4px;margin-top:16px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.modesw button{border:0;background:none;color:rgba(255,255,255,.75);font:600 13px var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer}
+.modesw button[aria-pressed=true]{background:var(--orange);color:var(--ink)}
+.modesw button:focus-visible{outline:2px solid #fff;outline-offset:2px}

@@ -129,7 +129,9 @@
 
   // ───────── app frame ─────────
   function appView(r) {
-    var admin = S.me.role === 'admin';
+    var isAdmin = S.me.role === 'admin', mode = 'member';
+    if (isAdmin) { try { mode = localStorage.getItem('ck-mode') || 'admin'; } catch (e) { mode = 'admin'; } }
+    var admin = isAdmin && mode === 'admin';
     var unseen = S.nudges.filter(function (n) { return n.to_id === S.me.id && !n.seen_at; }).length;
     var tabs = [['week', 'This week'], ['plan', 'Plan next week'], ['targets', 'Monthly targets'], ['partner', 'Partner' + (unseen ? ' <i class="badge">' + unseen + '</i>' : '')], ['history', 'History']];
     if (admin) tabs.push(['admin-score', 'Scoring'], ['admin-members', 'Members']);
@@ -144,7 +146,8 @@
     var body = { week: weekView, plan: planView, targets: targetsView, partner: partnerView, history: historyView,
       'admin-score': adminScoreView, 'admin-members': adminMembersView, account: accountView }[r]();
     return '<section class="ck-top"><div class="wrap">' +
-      '<div class="hello"><div><p class="eyebrow">Constant K' + (admin ? ' · Admin' : '') + '</p><h1>Hi, ' + first(S.me.full_name) + '.</h1></div>' +
+      '<div class="hello"><div><p class="eyebrow">Constant K' + (isAdmin ? (admin ? ' · Admin view' : ' · Member view') : '') + '</p><h1>Hi, ' + first(S.me.full_name) + '.</h1>' +
+      (isAdmin ? '<div class="modesw" role="group" aria-label="Switch view"><button data-act="mode" data-m="member"' + (admin ? '' : ' aria-pressed="true"') + '>Member view</button><button data-act="mode" data-m="admin"' + (admin ? ' aria-pressed="true"' : '') + '>Admin view</button></div>' : '') + '</div>' +
       '<div class="streak" aria-label="Current streak ' + st.current + ' weeks, best ' + st.best + '">' +
       '<div class="sn"><span class="num">' + st.current + '</span><span class="lbl">week streak<br><b>Best ' + st.best + '</b></span></div>' +
       '<div class="dots" aria-hidden="true">' + dotHtml + '</div>' +
@@ -361,6 +364,7 @@
   root.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]'); if (!b) return;
     var a = b.dataset.act;
+    if (a === 'mode') { try { localStorage.setItem('ck-mode', b.dataset.m); } catch (e) {} if (b.dataset.m === 'admin' && !S.admin) loadAdmin().then(render).catch(function () {}); location.hash = b.dataset.m === 'admin' ? 'admin-score' : 'week'; render(); return; }
     if (a === 'toggle-pw') { var inp = b.parentNode.querySelector('input'); var show = inp.type === 'password'; inp.type = show ? 'text' : 'password';
       b.setAttribute('aria-pressed', show ? 'true' : 'false'); b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); b.classList.toggle('shown', show); inp.focus(); return; }
     if (a === 'demo-as') { api.demoAs(b.dataset.id); S = fresh(); location.hash = b.dataset.id === 'u-admin' ? 'admin-score' : 'week'; boot(); return; }
