@@ -57,7 +57,9 @@
       signUp: async function (o) {
         await wait();
         var id = 'u-' + (nextId++);
-        people.push({ id: id, email: o.email, full_name: o.full_name || o.email.split('@')[0], phone: o.phone || '', role: 'member', status: 'pending', partner_id: null });
+        people.push({ id: id, email: o.email, full_name: o.full_name || o.email.split('@')[0], phone: o.phone || '', role: 'member', status: 'approved', partner_id: null });
+        var free = people.filter(function (x) { return x.id !== id && x.role === 'member' && x.status === 'approved' && !x.partner_id; })[0];
+        if (free) { free.partner_id = id; people[people.length - 1].partner_id = free.id; }
         uid = id; listeners.forEach(function (cb) { cb('SIGNED_IN', {}); });
         return { needsConfirm: false };
       },
@@ -107,7 +109,9 @@
         if (p.lock && !r.locked_at) { if (!r.tasks.length) fail('Add at least one task before locking.'); r.locked_at = now(); r.planned_on_time = Date.now() <= T.planDeadline(r.week_start); }
         if ('proof_note' in p) r.proof_note = p.proof_note || null;
         if ('proof_link' in p) { if (p.proof_link && !/^https?:\/\//i.test(p.proof_link)) fail('Proof links must start with https://'); r.proof_link = p.proof_link || null; }
-        if (p.submit) { if (!r.locked_at) fail('Lock your plan before you submit.'); r.submitted_at = now(); r.submitted_on_time = Date.now() <= T.submitDeadline(r.week_start); }
+        if (p.submit) { if (!r.locked_at) fail('Lock your plan before you submit.'); r.submitted_at = now(); r.submitted_on_time = Date.now() <= T.submitDeadline(r.week_start);
+          var n = r.tasks.length, d = r.tasks.filter(function (t) { return t.done; }).length, q = n ? d / n : 0;
+          r.score = q >= 1 ? 5 : q >= .8 ? 4 : q >= .6 ? 3 : q >= .4 ? 2 : 1; r.feedback = 'Scored automatically: ' + d + ' of ' + n + ' tasks done.'; r.scored_at = now(); r.scored_by = null; }
         return clone(r);
       },
       deletePlan: async function (id) { plans = plans.filter(function (x) { return !(x.id === id && x.user_id === uid && !x.locked_at); }); },

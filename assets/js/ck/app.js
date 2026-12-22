@@ -91,14 +91,14 @@
       '</div></div></section>';
   }
   function authView(r) {
-    if (r === 'signup') return authShell('Request access', 'Create your login. The Clarity Circle team reviews every request before you can start.',
+    if (r === 'signup') return authShell('Create your account', 'Join Constant K and start planning your weeks straight away.',
       '<form data-form="signup" class="stack" novalidate>' +
       '<p class="req-note"><b class="req">*</b> Required</p>' +
       '<label>' + req('Full name') + '<input name="full_name" required autocomplete="name" placeholder="First and last name"></label>' +
       '<label>' + req('Email') + '<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>' +
       '<label>' + req('Phone / WhatsApp') + '<input ' + PHONE_ATTRS + ' placeholder="+234 803 000 0000"></label>' +
       '<label>' + req('Password') + pwField('password', 'minlength="8" required autocomplete="new-password" placeholder="At least 8 characters"') + '</label>' +
-      '<button class="btn" type="submit">Request access</button></form>' +
+      '<button class="btn" type="submit">Create account</button></form>' +
       '<p class="alt">Already a member? <a href="#login">Log in</a></p>');
     if (r === 'forgot') return authShell('Reset your password', 'Enter your email and we’ll send you a reset link.',
       '<form data-form="forgot" class="stack"><label>Email<input name="email" type="email" required autocomplete="email"></label>' +
@@ -108,7 +108,7 @@
       '<label>Email<input name="email" type="email" required autocomplete="email"' + (api.isDemo ? ' value="ada@example.com"' : '') + '></label>' +
       '<label><span>Password</span>' + pwField('password', 'required autocomplete="current-password"' + (api.isDemo ? ' value="demo-password"' : '')) + '</label>' +
       '<button class="btn" type="submit">Log in</button></form>' +
-      '<p class="alt"><a href="#forgot">Forgot password?</a> · New here? <a href="#signup">Request access</a></p>' +
+      '<p class="alt"><a href="#forgot">Forgot password?</a> · New here? <a href="#signup">Create an account</a></p>' +
       (api.isDemo ? '<p class="hint">Demo: any password works. Try ada@example.com (member) or olufemi@example.com (admin).</p>' : ''));
   }
   function resetView() {
@@ -118,10 +118,10 @@
   }
   function pendingView() {
     var rej = S.me.status === 'rejected';
-    return authShell(rej ? 'Access not approved' : 'Thanks, ' + first(S.me.full_name) + '.',
-      rej ? 'Your request wasn’t approved. If you think this is a mistake, message The Clarity Circle team.'
+    return authShell(rej ? 'Access paused' : 'Thanks, ' + first(S.me.full_name) + '.',
+      rej ? 'Your Constant K access is paused. If you think this is a mistake, message The Clarity Circle team.'
           : 'Your request is with The Clarity Circle team. Once you’re approved, log in again to start planning your weeks.',
-      '<div class="pending-meta">' + chip(rej ? 'Not approved' : 'Waiting for approval', rej ? 'bad' : 'wait') + '<span>' + esc(S.me.email) + '</span></div>' +
+      '<div class="pending-meta">' + chip(rej ? 'Paused' : 'Waiting for approval', rej ? 'bad' : 'wait') + '<span>' + esc(S.me.email) + '</span></div>' +
       '<button class="btn ghost" data-act="signout">Log out</button>');
   }
 
@@ -186,7 +186,7 @@
   }
   function scoreBlock(p) {
     if (!p.submitted_at) return '';
-    return '<div class="scorebox">' + (p.score ? stars(p.score) + (p.feedback ? '<p class="fb">“' + esc(p.feedback) + '”</p>' : '') : '<p class="muted">Awaiting your score from the admin.</p>') + '</div>';
+    return '<div class="scorebox">' + (p.score ? stars(p.score) + (p.feedback ? '<p class="fb">“' + esc(p.feedback) + '”</p>' : '') : '<p class="muted">Your score appears the moment you submit.</p>') + '</div>';
   }
 
   // ───────── member views ─────────
@@ -235,7 +235,7 @@
     var inbox = '<div class="card"><h3>Nudges for you</h3>' + (mine.length ? '<ul class="nudges">' + mine.map(function (n) {
       return '<li class="' + (n.seen_at ? '' : 'new') + '"><p>' + esc(n.message) + '</p><span>' + esc(T.stamp(n.created_at)) + '</span></li>'; }).join('') + '</ul>' : '<p class="muted">No nudges yet.</p>') + '</div>';
     if (!P.profile) return '<div class="vhead"><div><p class="eyebrow">Accountability partner</p><h2>Not paired yet</h2></div></div>' +
-      '<div class="grid-2"><div class="card"><p>The Clarity Circle admin pairs members. Once you’re paired, you’ll see each other’s weekly progress here and can send a quick nudge before the deadline.</p></div>' + inbox + '</div>';
+      '<div class="grid-2"><div class="card"><p>You’ll be paired automatically as soon as another member is free, usually when the next person joins. Once you’re paired, you’ll see each other’s weekly progress here and can send a quick nudge before the deadline.</p></div>' + inbox + '</div>';
     var rows = P.progress.map(function (x) { return { week_start: x.week_start, planned_on_time: x.planned_on_time, submitted_on_time: x.submitted_on_time, score: x.score }; });
     var ps = T.streaks(rows), cw = P.progress.filter(function (x) { return x.week_start === T.weekStart(); })[0];
     var now = cw ? (cw.locked ? '<div class="prog"><div class="bar"><span style="width:' + (cw.total ? Math.round(cw.done / cw.total * 100) : 0) + '%"></span></div><p><b>' + cw.done + ' of ' + cw.total + '</b> tasks done this week' + (cw.submitted ? ' · submitted' : '') + '</p></div>'
@@ -289,7 +289,7 @@
       if (!p.submitted_at) return '<div class="card acard">' + body + '</div>';
       var starBtns = ''; for (var i = 1; i <= 5; i++) starBtns += '<label class="sbtn"><input type="radio" name="score" value="' + i + '"' + (p.score === i ? ' checked' : '') + ' required><span>★</span><em>' + i + '</em></label>';
       return '<form class="card acard" data-form="score" data-id="' + p.id + '">' + body +
-        '<fieldset class="starpick"><legend>Score (3+ keeps the streak)</legend>' + starBtns + '</fieldset>' +
+        '<fieldset class="starpick"><legend>' + (p.scored_by ? 'Your score' : 'Automatic score: change it if you like') + ' (3+ keeps the streak)</legend>' + starBtns + '</fieldset>' +
         '<label>Feedback<textarea name="feedback" maxlength="1000" placeholder="One or two sentences">' + esc(p.feedback) + '</textarea></label>' +
         '<div class="row-btns"><button class="btn" type="submit">' + (p.score ? 'Update score' : 'Save score') + '</button>' + (p.score ? stars(p.score) : '') + '</div></form>';
     }).join('');
@@ -297,7 +297,8 @@
       '<button data-act="rev" data-d="-1" aria-label="Previous week">← Prev</button><button data-act="rev" data-d="0">Latest</button>' +
       '<button data-act="rev" data-d="1" aria-label="Next week"' + (ws >= cur ? ' disabled' : '') + '>Next →</button></div></div>' +
       '<div class="kpis"><div><span class="num">' + members.length + '</span>Members</div><div><span class="num">' + sub + '</span>Submitted</div>' +
-      '<div><span class="num">' + scored + '</span>Scored</div><div><span class="num">' + (sub - scored) + '</span>To score</div></div>' + cards;
+      '<div><span class="num">' + scored + '</span>Scored</div><div><span class="num">' + (members.length - sub) + '</span>Not submitted</div></div>' +
+      '<p class="hint">Weeks are scored automatically when members submit: all tasks done = 5 stars, 80% = 4, 60% = 3 (keeps the streak). You can change any score below if you want to.</p>' + cards;
   }
   function adminMembersView() {
     if (!S.admin) return '<p class="muted">Loading members…</p>';
@@ -305,22 +306,23 @@
     var appr = all.filter(function (p) { return p.status === 'approved'; }), rej = all.filter(function (p) { return p.status === 'rejected'; });
     function streakOf(id) { return T.streaks(S.admin.plans.filter(function (p) { return p.user_id === id; })); }
     function lastScore(id) { var r = S.admin.plans.filter(function (p) { return p.user_id === id && p.score != null; }).sort(function (a, b) { return a.week_start < b.week_start ? 1 : -1; })[0]; return r ? r.score : null; }
-    var pendHtml = '<div class="card"><h3>Waiting for approval' + (pend.length ? ' <i class="badge">' + pend.length + '</i>' : '') + '</h3>' + (pend.length ? '<ul class="people">' + pend.map(function (p) {
+    var pendHtml = !pend.length ? '' : '<div class="card"><h3>Waiting for approval <i class="badge">' + pend.length + '</i></h3>' + ('<ul class="people">' + pend.map(function (p) {
       return '<li><div><b>' + esc(p.full_name) + '</b><span>' + esc(p.email) + (p.phone ? ' · ' + esc(p.phone) : '') + '</span></div><div class="row-btns">' +
-        '<button class="btn sm" data-act="status" data-id="' + p.id + '" data-s="approved">Approve</button><button class="btn ghost sm" data-act="status" data-id="' + p.id + '" data-s="rejected">Decline</button></div></li>'; }).join('') + '</ul>' : '<p class="muted">No requests waiting.</p>') + '</div>';
+        '<button class="btn sm" data-act="status" data-id="' + p.id + '" data-s="approved">Approve</button><button class="btn ghost sm" data-act="status" data-id="' + p.id + '" data-s="rejected">Decline</button></div></li>'; }).join('') + '</ul>') + '</div>';
     var rowsHtml = appr.map(function (p) {
       var st = streakOf(p.id), ls = lastScore(p.id);
       var opts = '<option value="">No partner</option>' + appr.filter(function (o) { return o.id !== p.id; }).map(function (o) {
         return '<option value="' + o.id + '"' + (p.partner_id === o.id ? ' selected' : '') + '>' + esc(o.full_name) + '</option>'; }).join('');
       return '<tr><td data-l="Member"><b>' + esc(p.full_name) + '</b>' + (p.role === 'admin' ? ' ' + chip('Admin', '') : '') + '<br><span class="muted">' + esc(p.email) + '</span></td>' +
         '<td data-l="Streak"><b class="num sm">' + st.current + '</b> <span class="muted">best ' + st.best + '</span></td><td data-l="Last score">' + stars(ls) + '</td>' +
-        '<td data-l="Partner"><select data-chg="pair" data-id="' + p.id + '" aria-label="Partner for ' + esc(p.full_name) + '">' + opts + '</select></td></tr>';
+        '<td data-l="Partner"><select data-chg="pair" data-id="' + p.id + '" aria-label="Partner for ' + esc(p.full_name) + '">' + opts + '</select></td>' +
+        '<td data-l="Access">' + (p.role === 'admin' ? '' : '<button class="btn ghost sm" data-act="status" data-id="' + p.id + '" data-s="rejected">Block</button>') + '</td></tr>';
     }).join('');
     return '<div class="vhead"><div><p class="eyebrow">Members</p><h2>' + appr.length + ' active members</h2></div></div>' + pendHtml +
-      '<div class="card"><h3>Active members &amp; partners</h3><p class="hint">Choosing a partner pairs both people with each other (and unpairs anyone they were with before).</p>' +
-      '<div class="scroll"><table class="tbl rtable"><thead><tr><th>Member</th><th>Streak</th><th>Last score</th><th>Partner</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div></div>' +
-      (rej.length ? '<div class="card"><h3>Declined</h3><ul class="people">' + rej.map(function (p) {
-        return '<li><div><b>' + esc(p.full_name) + '</b><span>' + esc(p.email) + '</span></div><button class="btn ghost sm" data-act="status" data-id="' + p.id + '" data-s="approved">Approve</button></li>'; }).join('') + '</ul></div>' : '');
+      '<div class="card"><h3>Active members &amp; partners</h3><p class="hint">New members get in straight away and are paired automatically. Change a partner here only if you want a different pair. Anyone left without a partner is re-paired by itself. Block removes someone’s access; you can restore them later.</p>' +
+      '<div class="scroll"><table class="tbl rtable"><thead><tr><th>Member</th><th>Streak</th><th>Last score</th><th>Partner</th><th>Access</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div></div>' +
+      (rej.length ? '<div class="card"><h3>Blocked</h3><ul class="people">' + rej.map(function (p) {
+        return '<li><div><b>' + esc(p.full_name) + '</b><span>' + esc(p.email) + '</span></div><button class="btn ghost sm" data-act="status" data-id="' + p.id + '" data-s="approved">Restore access</button></li>'; }).join('') + '</ul></div>' : '');
   }
 
   // ───────── after render: lazy loads ─────────
@@ -373,7 +375,7 @@
     if (a === 'nudge') { run(async function () { var n = await api.sendNudge(S.me.partner_id, b.dataset.msg); S.nudges.unshift(n); }, 'Nudge sent.'); return; }
     if (a === 'rev') { var d = +b.dataset.d, cur = T.weekStart();
       S.reviewWs = d === 0 ? null : T.addWeeks(S.reviewWs, d); if (S.reviewWs && S.reviewWs > cur) S.reviewWs = cur; render(); return; }
-    if (a === 'status') { run(async function () { await api.setStatus(b.dataset.id, b.dataset.s); await loadAdmin(); }, b.dataset.s === 'approved' ? 'Approved. They can log in and start.' : 'Request declined.'); return; }
+    if (a === 'status') { run(async function () { await api.setStatus(b.dataset.id, b.dataset.s); await loadAdmin(); }, b.dataset.s === 'approved' ? 'Access restored.' : 'Access blocked.'); return; }
   });
   root.addEventListener('change', function (e) {
     var el = e.target; if (!el.dataset || !el.dataset.chg) return;
@@ -406,7 +408,7 @@
         S.session = await api.session(); await load(); location.hash = '';
       }); return;
     }
-    if (k === 'forgot') { run(async function () { await api.requestReset(v('email')); }, 'If that email has an account, a reset link is on its way. Nothing arriving? Message The Clarity Circle team.'); return; }
+    if (k === 'forgot') { run(async function () { await api.requestReset(v('email')); }, 'If that email has an account, a reset link is on its way. Check your spam folder too.'); return; }
     if (k === 'reset') { run(async function () { await api.setPassword(f.elements.password.value); location.hash = 'week'; }, 'Password updated.'); return; }
     if (k === 'plan') { run(function () { return savePlan(f, false); }, 'Draft saved.'); return; }
     if (k === 'proof') { run(async function () { upsertPlan(await api.updatePlan(+f.dataset.id || f.dataset.id, { proof_note: v('proof_note'), proof_link: v('proof_link') })); }, 'Notes saved.'); return; }

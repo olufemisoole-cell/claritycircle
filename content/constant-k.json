@@ -20,8 +20,8 @@
       "description": "Members lock in their weekly tasks before the week begins and submit proof or notes at the end, closing the gap between planning and execution."
     },
     {
-      "title": "Admin vetting and scoring",
-      "description": "A dedicated admin dashboard lets the community lead review every member’s weekly submission, score their actual output, and leave short feedback — without chasing people in group chats."
+      "title": "Automatic scoring",
+      "description": "Every week is scored the moment a member submits: 1–5 stars based on how much of the locked plan got done. No waiting on anyone, and the community lead can still review and adjust any score."
     },
     {
       "title": "Streak engine",
@@ -29,7 +29,7 @@
     },
     {
       "title": "Accountability partners",
-      "description": "Pairing members gives each person a dedicated peer who can see their weekly completion progress and send a quick nudge before the deadline."
+      "description": "Members are paired automatically with a dedicated peer who can see their weekly completion progress and send a quick nudge before the deadline."
     }
   ],
   "rhythm_eyebrow": "The weekly rhythm · West Africa Time",
@@ -52,9 +52,9 @@
       "how": "Mark what’s done and add notes or a link as proof."
     },
     {
-      "when": "Weekend",
+      "when": "Friday · on submit",
       "what": "Get scored",
-      "how": "1–5 stars with feedback. 3 stars or more keeps your streak alive."
+      "how": "Instant 1–5 stars from the tasks you finished. 3 stars or more keeps your streak alive."
     }
   ]
 }
