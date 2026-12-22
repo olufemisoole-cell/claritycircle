@@ -79,7 +79,8 @@
     var btn = $('[data-bk-submit]'); btn.disabled = true; var was = btn.innerHTML; btn.textContent = 'Booking…'; err.hidden = true;
     var body = new URLSearchParams();
     body.append('action', 'book'); body.append('slot', chosen);
-    ['name', 'email', 'phone', 'topic', 'company'].forEach(function (k) { body.append(k, v(k)); });
+    ['name', 'email', 'phone', 'topic'].forEach(function (k) { body.append(k, v(k)); });
+    body.append('company', v('hp_ccx'));   // hidden spam trap
     var m = form.querySelector('input[name=member]:checked'); body.append('member', m ? m.value : '');
 
     fetch(URL, { method: 'POST', body: body }).then(function (r) { return r.json(); }).then(function (d) {

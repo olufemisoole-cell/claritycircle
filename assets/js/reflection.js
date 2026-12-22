@@ -17,7 +17,7 @@
 
   function pairs() {
     var out = [];
-    new FormData(form).forEach(function (v, k) { if (k !== 'company') out.push([k, String(v)]); });
+    new FormData(form).forEach(function (v, k) { if (k !== 'hp_ccx') out.push([k, String(v)]); });
     return out;
   }
   function restore() {
@@ -167,7 +167,7 @@
       return;
     }
     var list = pairs();
-    if (form.elements.namedItem('company').value) { finish(list); return; } // bot trap
+    if (form.elements.namedItem('hp_ccx').value) { finish(list); return; } // bot trap (hidden from people and autofill)
     var url = window.REFLECTION_LAB_ENDPOINT || '';
     if (!/^https:\/\/script\.google\.com\//.test(url)) {
       say('This form isn’t connected to the Google Sheet yet. Your answers are saved on this device.', true);
@@ -177,9 +177,16 @@
     body.append('Submitted at', new Date().toISOString());
     list.forEach(function (p) { body.append(p[0], p[1]); });
     btn.disabled = true; say('Sending…');
-    fetch(url, { method: 'POST', mode: 'no-cors', body: body })
-      .then(function () { finish(list); })
-      .catch(function () { say('Couldn’t send just now. Check your connection and try again. Your answers are still saved on this device.', true); })
+    var failed = function () { say('Your answers didn’t reach our Sheet. Please try again in a minute. They’re still saved on this device.', true); };
+    // Read the Sheet's reply so we only say "sent" when the row was really saved.
+    fetch(url, { method: 'POST', body: body })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.ok) finish(list); else failed(); })
+      .catch(function () {
+        // Some browsers block reading the reply; send once more without reading it.
+        return fetch(url, { method: 'POST', mode: 'no-cors', body: body }).then(function () { finish(list); })
+          .catch(function () { say('Couldn’t send just now. Check your connection and try again. Your answers are still saved on this device.', true); });
+      })
       .then(function () { btn.disabled = false; });
   });
 
