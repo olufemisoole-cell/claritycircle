@@ -32,18 +32,18 @@
   }
 
   function render(slots) {
-    if (!slots.length) { slotsBox.innerHTML = '<p class="muted">No times are open right now. New weekends open automatically, so please check back soon.</p>'; return; }
+    var open = slots.filter(function (s) { return !s.taken; });   // booked times are hidden completely
+    if (!open.length) { slotsBox.innerHTML = '<p class="muted">Every upcoming call is booked. New weekends open automatically each week, so please check back soon.</p>'; return; }
     var byDay = {}, order = [];
-    slots.forEach(function (s) { var k = s.start.slice(0, 10); if (!byDay[k]) { byDay[k] = []; order.push(k); } byDay[k].push(s); });
-    var anyOpen = slots.some(function (s) { return !s.taken; });
-    slotsBox.innerHTML = (anyOpen ? '' : '<p class="muted">Every upcoming call is booked. New weekends open automatically, so please check back soon.</p>') +
-      order.map(function (k) {
+    open.forEach(function (s) { var k = s.start.slice(0, 10); if (!byDay[k]) { byDay[k] = []; order.push(k); } byDay[k].push(s); });
+    slotsBox.innerHTML = order.map(function (k) {
         var list = byDay[k];
         return '<div class="bk-day"><h3>' + esc(dayLabel(list[0].start)) + '</h3><div class="bk-times">' + list.map(function (s) {
-          return '<button type="button" class="bk-time" data-slot="' + esc(s.start) + '"' + (s.taken ? ' disabled aria-label="' + esc(gmtTime(s.start)) + ', booked"' : '') + '>' +
-            '<b>' + esc(gmtTime(s.start)) + '</b>' + (s.taken ? '<span>Booked</span>' : (gmtLike ? '<span>30 min</span>' : '<span>' + esc(localTime(s.start)) + ' your time</span>')) + '</button>';
+          return '<button type="button" class="bk-time" data-slot="' + esc(s.start) + '"><b>' + esc(gmtTime(s.start)) + '</b>' +
+            (gmtLike ? '<span>30 min</span>' : '<span>' + esc(localTime(s.start)) + ' your time</span>') + '</button>';
         }).join('') + '</div></div>';
-      }).join('');
+      }).join('') +
+      '<p class="bk-rolling">Showing the next four weekends. New dates open automatically every week, all year round.</p>';
   }
 
   function pick(iso) {

@@ -395,6 +395,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--orange);
 .bk-time:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .bk-time:disabled{cursor:not-allowed;background:var(--mist);color:#9a9a9a;border-color:transparent}
 .bk-time:disabled b{text-decoration:line-through;text-decoration-thickness:1px}
+.bk-rolling{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .bk-back{background:none;border:0;padding:0;margin:0 0 14px;font:600 14px var(--sans);color:var(--ember);cursor:pointer}
 .bk-done h2{color:var(--ink)}
 .bk-done .eyebrow::before{content:'✓ ';color:var(--orange)}
