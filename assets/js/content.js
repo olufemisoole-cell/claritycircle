@@ -6,7 +6,7 @@
   var root = document.documentElement;
   function done() { root.classList.remove('cms-pending'); }
   var page = document.body && document.body.getAttribute('data-page');
-  var FILES = { home: 'home', about: 'about', programs: 'programs', year: 'year', team: 'team', reflection: 'reflection', 'constant-k': 'constant-k', book: 'book' };
+  var FILES = { home: 'home', about: 'about', programs: 'programs', year: 'year', team: 'team', reflection: 'reflection', 'constant-k': 'constant-k', book: 'book', join: 'join' };
 
   function get(o, path) { return path.split('.').reduce(function (a, k) { return a == null ? a : a[k]; }, o); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -76,7 +76,7 @@
     if (site) {
       document.querySelectorAll('[data-cs]').forEach(function (el) { var v = get(site, el.getAttribute('data-cs')); if (v != null) el.textContent = v; });
       var j = link(site.join_url);
-      if (j) document.querySelectorAll('[data-join]').forEach(function (a) { a.setAttribute('href', j); });
+      if (j) document.querySelectorAll('[data-join]').forEach(function (a) { a.setAttribute('href', j); if (/^https?:/i.test(j)) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); } });
     }
     if (data) {
       document.querySelectorAll('[data-c]').forEach(function (el) { var v = get(data, el.getAttribute('data-c')); if (v != null) el.textContent = v; });

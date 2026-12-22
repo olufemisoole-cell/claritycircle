@@ -24,7 +24,7 @@ collections:
         file: content/site.json
         format: json
         fields:
-          - { name: join_url, label: Join link (where every Join button goes), widget: string, hint: "Must start with https://" }
+          - { name: join_url, label: Join link (where every Join button goes), widget: string, hint: "Leave as join.html to use the application form on your site. Or paste a full https:// link to send people somewhere else." }
           - { name: join_url_label, label: Join link as shown under the button, widget: string }
           - { name: tagline, label: Footer tagline, widget: string }
           - name: join_band
@@ -182,6 +182,21 @@ collections:
           - { name: lead, label: Intro paragraph, widget: text }
           - { name: consent, label: Consent sentence (above Submit), widget: text }
           - { name: thanks_lead, label: Thank-you message after submitting, widget: text }
+
+      # ───────────── Join page ─────────────
+      - name: join
+        label: Join (application page)
+        file: content/join.json
+        format: json
+        fields:
+          - { name: eyebrow, label: Small label, widget: string, hint: "This edits the words only. The questions are fixed so answers line up in your Sheet's Join requests tab. Ask Claude to change them." }
+          - { name: title, label: Headline (black part), widget: string }
+          - { name: title_accent, label: Headline (orange part), widget: string }
+          - { name: serif, label: Italic line, widget: string }
+          - { name: lead, label: Intro paragraph, widget: text }
+          - { name: inside, label: What happens inside, widget: text }
+          - { name: how, label: How it works, widget: text }
+          - { name: thanks, label: Thank-you message after applying, widget: text }
 
       # ───────────── Book a Clarity Call page ─────────────
       - name: book
