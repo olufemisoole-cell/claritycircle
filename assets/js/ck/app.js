@@ -18,7 +18,7 @@
   function plan(ws) { return S.plans.filter(function (p) { return p.week_start === ws; })[0] || null; }
   function doneCount(p) { return p.tasks.filter(function (t) { return t.done; }).length; }
   function flash(msg, kind) { S.flash = { msg: msg, kind: kind || 'ok' }; }
-  function route() { return (location.hash || '').replace('#', '') || ''; }
+  function route() { var h = (location.hash || '').replace('#', ''); return /access_token=|error=|type=recovery/.test(h) ? '' : h; }
   function go(r) { if (route() === r) render(); else location.hash = r; }
   async function run(fn, okMsg) {
     try { await fn(); if (okMsg) flash(okMsg); }
@@ -48,7 +48,9 @@
   async function boot() {
     try {
       S.session = await api.session();
-      if (S.session) await load();
+      if (S.session && api.fromReset && api.fromReset()) { location.hash = 'reset'; }
+      else if (S.session) await load();
+      if (!S.session && api.linkError) { S.flash = { msg: api.linkError, kind: 'err' }; location.hash = 'forgot'; }
     } catch (e) { S.flash = { msg: api.friendly(e), kind: 'err' }; }
     render();
   }
@@ -409,7 +411,10 @@
       }); return;
     }
     if (k === 'forgot') { run(async function () { await api.requestReset(v('email')); }, 'If that email has an account, a reset link is on its way. Check your spam folder too.'); return; }
-    if (k === 'reset') { run(async function () { await api.setPassword(f.elements.password.value); location.hash = 'week'; }, 'Password updated.'); return; }
+    if (k === 'reset') {
+      if (f.elements.password.value.length < 8) { formError(f, 'Choose a password with at least 8 characters.'); if (btn) btn.disabled = false; return; }
+      run(async function () { await api.setPassword(f.elements.password.value); await load(); location.hash = 'week'; }, 'Password updated. You’re logged in.'); return;
+    }
     if (k === 'plan') { run(function () { return savePlan(f, false); }, 'Draft saved.'); return; }
     if (k === 'proof') { run(async function () { upsertPlan(await api.updatePlan(+f.dataset.id || f.dataset.id, { proof_note: v('proof_note'), proof_link: v('proof_link') })); }, 'Notes saved.'); return; }
     if (k === 'target') { run(async function () { await api.addTarget(S.month, v('title')); await loadTargets(S.month); }); return; }

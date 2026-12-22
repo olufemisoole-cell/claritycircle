@@ -18,6 +18,11 @@
 
   window.CKReal = function (cfg) {
     var baseUrl = String(cfg.url || '').trim().replace(/\/(rest|auth)\/v1\/?$/, '').replace(/\/+$/, '');
+    // Remember whether this page was opened from a password-reset email (Supabase tidies the address bar right after).
+    var here = location.hash + '&' + location.search;
+    var fromReset = /type=recovery/.test(here) || sessionStorage.getItem('ck-recovery') === '1';
+    if (/type=recovery/.test(here)) { try { sessionStorage.setItem('ck-recovery', '1'); } catch (e) {} }
+    var linkError = /error_code=otp_expired|error=access_denied/.test(here) ? 'That reset link has expired or was already used. Request a new one below.' : '';
     var sb = window.supabase.createClient(baseUrl, String(cfg.anonKey || '').trim(), { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     var uid = null;
     var api = {
@@ -32,8 +37,11 @@
       },
       signIn: async function (email, password) { chk(await sb.auth.signInWithPassword({ email: email, password: password })); },
       signOut: async function () { await sb.auth.signOut(); uid = null; },
-      requestReset: async function (email) { chk(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname + '#reset' })); },
-      setPassword: async function (pw) { chk(await sb.auth.updateUser({ password: pw })); },
+      requestReset: async function (email) { chk(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname })); },
+      fromReset: function () { return fromReset; },
+      linkError: linkError,
+      doneReset: function () { fromReset = false; try { sessionStorage.removeItem('ck-recovery'); } catch (e) {} },
+      setPassword: async function (pw) { chk(await sb.auth.updateUser({ password: pw })); this.doneReset(); },
 
       me: async function () { return chk(await sb.from('profiles').select('*').eq('id', uid).single()); },
       updateMe: async function (p) { return chk(await sb.from('profiles').update({ full_name: p.full_name, phone: p.phone }).eq('id', uid).select().single()); },
