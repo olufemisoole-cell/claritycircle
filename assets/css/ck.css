@@ -22,6 +22,15 @@
 .stack{display:grid;gap:16px}
 .stack label,.card label{display:grid;gap:8px;font-size:14px;font-weight:600}
 .opt{font-weight:400;color:var(--muted)}
+.req{color:var(--orange);font-weight:700}
+.req-note{font-size:13px;color:var(--muted);margin-bottom:-4px}
+.pw{position:relative;display:block}
+.ck .pw input{padding-right:54px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:#6b6b6b;cursor:pointer}
+.eye:hover,.eye:focus-visible{color:var(--ink);background:rgba(17,17,17,.06);outline:none}
+.eye .off{display:none}.eye.shown .on{display:none}.eye.shown .off{display:block}
+.ck input.bad{border-color:#C8102E;box-shadow:0 0 0 3px rgba(200,16,46,.12)}
+.form-err{margin:0;padding:11px 14px;border-radius:12px;background:#FDECEE;color:#9B0C22;font-size:14px;font-weight:500}
 .ck input,.ck textarea,.ck select{width:100%;font:400 16px/1.5 var(--sans);color:var(--ink);background:#fff;border:1px solid rgba(17,17,17,.22);border-radius:14px;padding:12px 15px}
 .ck textarea{min-height:110px;resize:vertical}
 .ck input:focus,.ck textarea:focus,.ck select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,104,1,.18)}

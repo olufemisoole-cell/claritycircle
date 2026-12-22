@@ -76,6 +76,15 @@
   }
 
   // ───────── auth screens ─────────
+  var EYE = '<svg class="on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' +
+    '<svg class="off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  function req(t) { return '<span>' + t + ' <b class="req" aria-hidden="true">*</b></span>'; }
+  function pwField(name, attrs) {
+    return '<span class="pw"><input name="' + name + '" type="password" ' + attrs + '>' +
+      '<button type="button" class="eye" data-act="toggle-pw" aria-label="Show password" aria-pressed="false">' + EYE + '</button></span>';
+  }
+  var PHONE_ATTRS = 'name="phone" type="tel" required autocomplete="tel" inputmode="tel" title="Include your country code, e.g. +234 803 000 0000"';
+  function phoneOk(x) { return (x.replace(/\D/g, '').length >= 7); }
   function authShell(title, sub, body) {
     return '<section class="auth"><img class="rings" src="assets/img/rings-orange.svg" alt=""><div class="wrap"><div class="auth-card">' +
       '<p class="eyebrow">Constant K · The Clarity Circle</p><h1>' + title + '</h1><p class="sub">' + sub + '</p>' + flashHtml() + body +
@@ -83,11 +92,12 @@
   }
   function authView(r) {
     if (r === 'signup') return authShell('Request access', 'Create your login. The Clarity Circle team reviews every request before you can start.',
-      '<form data-form="signup" class="stack">' +
-      '<label>Full name<input name="full_name" required autocomplete="name"></label>' +
-      '<label>Email<input name="email" type="email" required autocomplete="email"></label>' +
-      '<label><span>Phone / WhatsApp <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel" placeholder="+234 …"></label>' +
-      '<label>Password<input name="password" type="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters"></label>' +
+      '<form data-form="signup" class="stack" novalidate>' +
+      '<p class="req-note"><b class="req">*</b> Required</p>' +
+      '<label>' + req('Full name') + '<input name="full_name" required autocomplete="name" placeholder="First and last name"></label>' +
+      '<label>' + req('Email') + '<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>' +
+      '<label>' + req('Phone / WhatsApp') + '<input ' + PHONE_ATTRS + ' placeholder="+234 803 000 0000"></label>' +
+      '<label>' + req('Password') + pwField('password', 'minlength="8" required autocomplete="new-password" placeholder="At least 8 characters"') + '</label>' +
       '<button class="btn" type="submit">Request access</button></form>' +
       '<p class="alt">Already a member? <a href="#login">Log in</a></p>');
     if (r === 'forgot') return authShell('Reset your password', 'Enter your email and we’ll send you a reset link.',
@@ -96,14 +106,14 @@
     return authShell('Log in', 'Plan your week, tick it off by Friday, keep the streak alive.',
       '<form data-form="login" class="stack">' +
       '<label>Email<input name="email" type="email" required autocomplete="email"' + (api.isDemo ? ' value="ada@example.com"' : '') + '></label>' +
-      '<label>Password<input name="password" type="password" required autocomplete="current-password"' + (api.isDemo ? ' value="demo-password"' : '') + '></label>' +
+      '<label><span>Password</span>' + pwField('password', 'required autocomplete="current-password"' + (api.isDemo ? ' value="demo-password"' : '')) + '</label>' +
       '<button class="btn" type="submit">Log in</button></form>' +
       '<p class="alt"><a href="#forgot">Forgot password?</a> · New here? <a href="#signup">Request access</a></p>' +
       (api.isDemo ? '<p class="hint">Demo: any password works. Try ada@example.com (member) or olufemi@example.com (admin).</p>' : ''));
   }
   function resetView() {
     return authShell('Choose a new password', 'Set a new password for your Constant K account.',
-      '<form data-form="reset" class="stack"><label>New password<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>' +
+      '<form data-form="reset" class="stack"><label>New password' + pwField('password', 'minlength="8" required autocomplete="new-password" placeholder="At least 8 characters"') + '</label>' +
       '<button class="btn" type="submit">Save new password</button></form>');
   }
   function pendingView() {
@@ -251,7 +261,7 @@
   function accountView() {
     return '<div class="vhead"><div><p class="eyebrow">Account</p><h2>Your details</h2></div></div>' +
       '<form class="card narrow stack" data-form="me"><label>Full name<input name="full_name" required value="' + esc(S.me.full_name) + '"></label>' +
-      '<label>Phone / WhatsApp<input name="phone" type="tel" value="' + esc(S.me.phone) + '"></label>' +
+      '<label>' + req('Phone / WhatsApp') + '<input ' + PHONE_ATTRS + ' value="' + esc(S.me.phone) + '"></label>' +
       '<p class="muted">Email: ' + esc(S.me.email) + '</p><div class="row-btns"><button class="btn" type="submit">Save</button>' +
       '<button class="btn ghost" type="button" data-act="signout">Log out</button></div></form>';
   }
@@ -336,10 +346,19 @@
     upsertPlan(row);
   }
 
+  function formError(f, msg) {
+    var el = f.querySelector('.form-err'); if (!el) { el = document.createElement('p'); el.className = 'form-err'; el.setAttribute('role', 'alert'); var ref = f.querySelector('[type=submit]'); while (ref && ref.parentNode !== f) ref = ref.parentNode; f.insertBefore(el, ref || null); }
+    el.textContent = msg;
+    [].forEach.call(f.querySelectorAll('input[required]'), function (i) { i.classList.toggle('bad', !i.value.trim() || (i.name === 'phone' && !phoneOk(i.value)) || (i.name === 'password' && i.minLength > 0 && i.value.length < i.minLength) || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim()))); });
+    var first = f.querySelector('input.bad'); if (first) first.focus();
+  }
+
   // ───────── events ─────────
   root.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]'); if (!b) return;
     var a = b.dataset.act;
+    if (a === 'toggle-pw') { var inp = b.parentNode.querySelector('input'); var show = inp.type === 'password'; inp.type = show ? 'text' : 'password';
+      b.setAttribute('aria-pressed', show ? 'true' : 'false'); b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); b.classList.toggle('shown', show); inp.focus(); return; }
     if (a === 'demo-as') { api.demoAs(b.dataset.id); S = fresh(); location.hash = b.dataset.id === 'u-admin' ? 'admin-score' : 'week'; boot(); return; }
     if (a === 'signout') { api.signOut().then(function () { S = fresh(); location.hash = 'login'; render(); }); return; }
     if (a === 'add-task') { var ol = b.closest('form').querySelector('.task-edit'); if (ol.children.length >= 15) return;
@@ -368,13 +387,19 @@
       run(async function () { if (to) await api.pair(who, to); else await api.unpair(who); await loadAdmin(); }, to ? 'Partners paired.' : 'Partner removed.');
     }
   });
+  root.addEventListener('input', function (e) { if (!e.target.classList || !e.target.classList.contains('bad')) return; e.target.classList.remove('bad'); var f = e.target.form; if (f && !f.querySelector('.bad')) { var er = f.querySelector('.form-err'); if (er) er.remove(); } });
   root.addEventListener('submit', function (e) {
     var f = e.target, k = f.dataset.form; if (!k) return; e.preventDefault();
     var btn = f.querySelector('[type=submit]'); if (btn) btn.disabled = true;
     var v = function (n) { return f.elements[n] ? f.elements[n].value.trim() : ''; };
     if (k === 'login') { run(async function () { await api.signIn(v('email'), f.elements.password.value); S.session = await api.session(); await load(); if (route() === 'login' || route() === 'signup' || !route()) location.hash = 'week'; }); return; }
     if (k === 'signup') {
-      if (f.elements.password.value.length < 8) { flash('Choose a password with at least 8 characters.', 'err'); render(); return; }
+      var miss = [];
+      if (!v('full_name')) miss.push('your full name');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) miss.push('a valid email');
+      if (!phoneOk(v('phone'))) miss.push('your phone / WhatsApp number with country code');
+      if (f.elements.password.value.length < 8) miss.push('a password of at least 8 characters');
+      if (miss.length) { if (btn) btn.disabled = false; formError(f, 'Please add ' + miss.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'); return; }
       run(async function () {
         var r = await api.signUp({ email: v('email'), password: f.elements.password.value, full_name: v('full_name'), phone: v('phone') });
         if (r.needsConfirm) { flash('Check your email to confirm your address, then log in.'); location.hash = 'login'; return; }
@@ -387,6 +412,7 @@
     if (k === 'proof') { run(async function () { upsertPlan(await api.updatePlan(+f.dataset.id || f.dataset.id, { proof_note: v('proof_note'), proof_link: v('proof_link') })); }, 'Notes saved.'); return; }
     if (k === 'target') { run(async function () { await api.addTarget(S.month, v('title')); await loadTargets(S.month); }); return; }
     if (k === 'nudge') { run(async function () { var n = await api.sendNudge(S.me.partner_id, v('message')); S.nudges.unshift(n); }, 'Nudge sent.'); return; }
+    if (k === 'me' && !phoneOk(v('phone'))) { if (btn) btn.disabled = false; formError(f, 'Please add your phone / WhatsApp number with country code.'); return; }
     if (k === 'me') { run(async function () { S.me = await api.updateMe({ full_name: v('full_name'), phone: v('phone') }); }, 'Saved.'); return; }
     if (k === 'score') {
       var sc = f.querySelector('input[name=score]:checked');
