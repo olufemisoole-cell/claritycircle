@@ -87,7 +87,7 @@
       btn.disabled = false; btn.innerHTML = was;
       if (!d.ok) {
         if (d.code === 'slot') { show('pick'); load(); setTimeout(function () { alertBox(d.error); }, 400); return; }
-        return bad(d.error || 'Something went wrong. Please try again.');
+        return bad((d.error || 'Something went wrong. Please try again.') + (d.detail ? ' (Details: ' + d.detail + ')' : ''));
       }
       $('[data-bk-done-when]').textContent = dayLabel(chosen) + ', ' + gmtTime(chosen);
       $('[data-bk-done-local]').textContent = localNote(chosen);

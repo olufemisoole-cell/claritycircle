@@ -81,7 +81,7 @@
     var was = submit.innerHTML; submit.disabled = true; submit.textContent = 'Sending…'; err.hidden = true;
     fetch(URL, { method: 'POST', body: data() }).then(function (r) { return r.json(); }).then(function (d) {
       submit.disabled = false; submit.innerHTML = was;
-      if (!d || !d.ok) return bad((d && d.error) || 'Your application didn’t go through. Please try again.');
+      if (!d || !d.ok) return bad(((d && d.error) || 'Your application didn’t go through. Please try again.') + (d && d.detail ? ' (Details: ' + d.detail + ')' : ''));
       var first = (form.elements.namedItem('Full Name').value.trim().split(' ')[0]) || 'builder';
       document.getElementById('joinName').textContent = first;
       if (d.whatsapp) { var w = document.getElementById('joinWa'); w.href = d.whatsapp; w.hidden = false; }
