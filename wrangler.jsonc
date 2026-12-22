@@ -1,0 +1,8 @@
+// Cloudflare settings: publish this folder as-is (a static website, no build step).
+{
+  "name": "theclaritycircle",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}
